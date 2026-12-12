@@ -13,7 +13,7 @@ const INP='w-full h-12 px-3 rounded-xl border border-outline-variant bg-surface-
 const row=(a,b)=>`<div class="flex justify-between gap-3 py-2 border-b border-surface-container-high font-body-md"><span class="text-on-surface-variant">${a}</span><span class="font-semibold text-on-surface text-right">${b}</span></div>`;
 const EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 function sheet(title,body){const old=document.getElementById('mc-sheet');if(old)old.remove();const o=document.createElement('div');o.id='mc-sheet';o.className='fixed inset-0 z-[100] flex items-end justify-center bg-black/50';
- o.innerHTML=`<div class="w-full max-w-md bg-surface-container-lowest rounded-t-3xl p-5 pb-8 max-h-[88vh] overflow-y-auto shadow-2xl"><div class="w-12 h-1.5 rounded-full bg-surface-container-high mx-auto mb-4"></div><div class="flex items-center justify-between mb-3"><h2 class="font-headline-sm text-headline-sm text-primary">${title}</h2><button type="button" data-x aria-label="Fermer" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div id="mc-sb">${body}</div></div>`;
+ o.innerHTML=`<div class="w-full max-w-md bg-surface-container-lowest rounded-t-3xl p-5 pb-8 max-h-[88dvh] overflow-y-auto overscroll-contain shadow-2xl"><div class="w-12 h-1.5 rounded-full bg-surface-container-high mx-auto mb-4"></div><div class="flex items-center justify-between mb-3"><h2 class="font-headline-sm text-headline-sm text-primary">${title}</h2><button type="button" data-x aria-label="Fermer" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div id="mc-sb">${body}</div></div>`;
  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))o.remove()});document.body.appendChild(o);return o.querySelector('#mc-sb')}
 const close=()=>{const o=document.getElementById('mc-sheet');if(o)o.remove()};window.MCUI={sheet:sheet,toast:toast,close:close};
 function toast(m){const t=document.createElement('div');t.className='fixed bottom-24 left-1/2 -translate-x-1/2 z-[110] bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-full font-label-md shadow-lg';t.style.background='#111111';t.style.color='#f5f5f5';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
@@ -363,13 +363,13 @@ function repondre(question){
 function buildChat(){
   if(chatPanel)return;
   chatPanel=document.createElement('div');
-  chatPanel.className='fixed bottom-24 right-4 z-[95] w-[min(92vw,360px)] max-h-[72vh] hidden flex-col bg-surface-container-lowest rounded-3xl shadow-2xl border border-surface-container-high overflow-hidden';
+  chatPanel.className='fixed bottom-24 right-4 z-[95] w-[min(92vw,360px)] max-h-[72dvh] hidden flex-col bg-surface-container-lowest rounded-3xl shadow-2xl border border-surface-container-high overflow-hidden';
   chatPanel.setAttribute('role','dialog');chatPanel.setAttribute('aria-label','Assistant MicroCampus');
   chatPanel.innerHTML='<div class="flex items-center gap-2 px-4 py-3 bg-primary-container text-on-primary">'
     +'<span class="material-symbols-outlined">support_agent</span>'
     +'<div class="flex-1 min-w-0"><p class="font-title-md text-title-md leading-tight">Assistant MicroCampus</p><p class="font-body-sm text-[11px] opacity-80">Conseils budget et réponses rapides</p></div>'
     +'<button type="button" data-fermer aria-label="Fermer le clavardage" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined text-[20px]">close</span></button></div>'
-    +'<div data-zone class="flex flex-col gap-2 px-3 py-3 overflow-y-auto"></div>'
+    +'<div data-zone class="flex flex-col gap-2 px-3 py-3 overflow-y-auto overscroll-contain min-h-0"></div>'
     +'<div class="flex flex-wrap gap-1.5 px-3 pb-2">'+CHIPS.map(c=>'<button type="button" data-chip class="px-2.5 py-1.5 rounded-full bg-surface-container text-primary font-label-md text-[12px]">'+c+'</button>').join('')+'</div>'
     +'<form data-form class="flex items-center gap-2 px-3 pb-3">'
     +'<input data-input type="text" placeholder="Écris ta question…" aria-label="Ta question" class="flex-1 h-11 px-3 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface font-body-md">'

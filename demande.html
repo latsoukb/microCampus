@@ -243,7 +243,7 @@ html.dark .bg-secondary-fixed\/30.text-on-secondary-fixed-variant .bg-secondary,
 </div>
 <!-- Bottom Sheet / Confirmation Modal Overlay -->
 <div class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none flex items-end justify-center" id="confirmation-modal">
-<div class="w-full max-w-md bg-surface-container-lowest rounded-t-3xl p-space-lg shadow-2xl transition-transform duration-300 translate-y-full pb-safe flex flex-col items-center text-center" id="confirmation-content">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-t-3xl p-space-lg shadow-2xl transition-transform duration-300 translate-y-full pb-safe flex flex-col items-center text-center max-h-[92dvh] overflow-y-auto overscroll-contain" id="confirmation-content">
 <!-- Drag handle -->
 <div class="w-12 h-1.5 bg-surface-container-high rounded-full mb-space-md"></div>
 <!-- Icon Celebration Badge -->
@@ -307,6 +307,7 @@ html.dark .bg-secondary-fixed\/30.text-on-secondary-fixed-variant .bg-secondary,
         modal.classList.add('opacity-100');
         content.classList.remove('translate-y-full');
         content.classList.add('translate-y-0');
+        document.body.style.overflow = 'hidden';
       }
     }
 
@@ -318,6 +319,7 @@ html.dark .bg-secondary-fixed\/30.text-on-secondary-fixed-variant .bg-secondary,
         modal.classList.add('opacity-0', 'pointer-events-none');
         content.classList.remove('translate-y-0');
         content.classList.add('translate-y-full');
+        document.body.style.overflow = '';
       }
     }
 
