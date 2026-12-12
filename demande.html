@@ -242,8 +242,9 @@ html.dark .bg-secondary-fixed\/30.text-on-secondary-fixed-variant .bg-secondary,
 </div>
 </div>
 <!-- Bottom Sheet / Confirmation Modal Overlay -->
-<div class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none flex items-end justify-center" id="confirmation-modal">
-<div class="w-full max-w-md bg-surface-container-lowest rounded-t-3xl p-space-lg shadow-2xl transition-transform duration-300 translate-y-full pb-safe flex flex-col items-center text-center max-h-[92dvh] overflow-y-auto overscroll-contain" id="confirmation-content">
+<div class="fixed inset-0 z-[120] h-[100dvh] bg-primary/60 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none flex items-end justify-center" id="confirmation-modal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-t-3xl p-space-lg shadow-2xl transition-transform duration-300 translate-y-full pb-safe flex flex-col items-center text-center max-h-[92dvh] overflow-hidden" id="confirmation-content">
+<div class="w-full min-h-0 overflow-y-auto overscroll-contain flex flex-col items-center" style="-webkit-overflow-scrolling:touch">
 <!-- Drag handle -->
 <div class="w-12 h-1.5 bg-surface-container-high rounded-full mb-space-md"></div>
 <!-- Icon Celebration Badge -->
@@ -273,8 +274,9 @@ html.dark .bg-secondary-fixed\/30.text-on-secondary-fixed-variant .bg-secondary,
 <span class="font-title-md text-[13px] text-secondary font-semibold" id="mc-delai">Sous 24 h</span>
 </div>
 </div>
+</div>
 <!-- Action Buttons -->
-<div class="w-full flex flex-col gap-2 mt-1">
+<div class="w-full flex flex-col gap-2 mt-2 shrink-0">
 <button class="w-full h-12 bg-primary-container text-on-primary font-title-md text-title-md rounded-xl flex items-center justify-center gap-2 shadow-sm hover:bg-primary transition-all" onclick="closeSuccessSheet()" type="button">
 <span class="material-symbols-outlined text-[20px]">visibility</span>
 <span>Suivre ma demande</span>
