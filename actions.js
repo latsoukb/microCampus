@@ -307,7 +307,6 @@ if(page=='profil'){
   const menu=document.querySelector('main section.overflow-hidden');
   if(menu){
     [['shield','Sécurité de mes informations',()=>sheet('Sécurité de tes informations',securiteHTML()+'<button class="w-full h-12 rounded-xl bg-surface-container text-primary font-title-md mt-4" data-x>Fermer</button>')],
-     ['quiz','Foire aux questions (FAQ)',()=>{const f=$('#mc-faq');if(f)f.scrollIntoView({behavior:'smooth'})}],
      ['support_agent','Service à la clientèle',()=>{const c=$('#mc-contact');if(c)c.scrollIntoView({behavior:'smooth'})}]
     ].forEach(([ic,t,fn])=>{
       const b=document.createElement('button');b.type='button';
@@ -317,10 +316,6 @@ if(page=='profil'){
     });
   }
   if(cont){
-    const faq=document.createElement('section');faq.id='mc-faq';
-    faq.className='bg-surface-container-lowest rounded-2xl shadow-sm p-space-md';
-    faq.innerHTML='<h2 class="font-title-md text-title-md text-primary mb-1">Foire aux questions</h2>'
-      +(window.MCFAQ||[]).map(q=>'<details class="py-2 border-b border-surface-container-high"><summary class="font-title-md text-title-md text-primary cursor-pointer">'+q[0]+'</summary><p class="font-body-md text-on-surface-variant mt-2 leading-relaxed">'+q[1]+'</p></details>').join('');
     const contact=document.createElement('section');contact.id='mc-contact';
     contact.className='bg-surface-container-lowest rounded-2xl shadow-sm p-space-md flex flex-col gap-space-xs';
     contact.innerHTML='<h2 class="font-title-md text-title-md text-primary">Service à la clientèle</h2>'
@@ -330,7 +325,7 @@ if(page=='profil'){
       +'<a href="mailto:soutien@microcampus.ca" class="flex items-center gap-3 py-2"><span class="material-symbols-outlined text-secondary">mail</span><span class="flex-1"><span class="block font-title-md text-title-md text-on-surface">soutien@microcampus.ca</span><span class="block font-body-sm text-body-sm text-on-surface-variant">Pour l’export ou la suppression de tes données</span></span></a>'
       +'<p class="font-body-sm text-[11px] text-on-surface-variant">Coordonnées de démonstration.</p>';
     const reset=cont.querySelector('[data-reset]');
-    if(reset)reset.before(faq,contact);else{cont.appendChild(faq);cont.appendChild(contact)}
+    if(reset)reset.before(contact);else{cont.appendChild(contact)}
     contact.querySelector('[data-chat]').onclick=()=>window.MCChat.open();
     if(location.hash=='#mc-contact')setTimeout(()=>contact.scrollIntoView({behavior:'smooth',block:'center'}),60);
   }
