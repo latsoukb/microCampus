@@ -118,7 +118,7 @@ const dn=c=>P[c.id]||[],tot=()=>COURSES.reduce((a,c)=>a+dn(c).length,0),N=65;
 const mins=c=>c.lessons.reduce((a,l)=>a+l.m,0);
 const first=c=>{for(let i=0;i<c.lessons.length;i++)if(dn(c).indexOf(i)<0)return i;return 0};
 let loan;try{loan=JSON.parse(localStorage.getItem('mc-loan')||'null')}catch(e){}loan=loan||{amt:400,weeks:6};
-try{const q=new URLSearchParams(location.search),a=+q.get('amt'),w=+q.get('weeks');if(a>=50&&a<=1500)loan.amt=a;if(w>=2&&w<=12)loan.weeks=w;if(q.get('amt')||q.get('weeks')){try{localStorage.setItem('mc-loan',JSON.stringify(loan))}catch(e){}}}catch(e){}
+try{const q=new URLSearchParams(location.search),a=+q.get('amt'),w=+q.get('weeks');if(a>=50&&a<=3000)loan.amt=a;if(w>=2&&w<=12)loan.weeks=w;if(q.get('amt')||q.get('weeks')){try{localStorage.setItem('mc-loan',JSON.stringify(loan))}catch(e){}}}catch(e){}
 const calc=()=>{const c=Math.round((loan.amt+loan.amt*.14*loan.weeks/52)*100),p=Math.floor(c/loan.weeks);return{total:c/100,pay:p/100}};
 
 if(page=='index'){
